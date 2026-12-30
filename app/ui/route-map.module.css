@@ -1,0 +1,146 @@
+.open {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: #f4f8ff;
+  border: none;
+  margin-inline-end: 10px;
+  color: #326fba;
+}
+
+.open:hover, .open:focus-visible {
+  background: #edf6ff;
+  color: #624bd3;
+}
+
+.dialog {
+  margin: auto;
+  padding: 24px;
+  width: min(680px, calc(100% - 24px));
+  max-height: 94dvh;
+  border: none;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  color: var(--navy);
+}
+
+.dialog::backdrop {
+  background: rgb(13 43 94 / 38%);
+}
+
+.dialog h2 {
+  font-size: 23px;
+  margin: 0;
+  text-align: start;
+}
+
+.dialog > p {
+  margin: 8px 0 16px;
+  font-size: 14px;
+  color: #536988;
+}
+
+.endpoints, .actions {
+  display: flex;
+  gap: 10px;
+}
+
+.endpoints button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: white;
+  font-size: 14px;
+  text-align: start;
+  font-weight: 700;
+}
+
+.endpoints button[aria-pressed="true"] {
+  background: #f2efff;
+  border-color: #8874eb;
+}
+
+.endpoints b, .marker {
+  display: grid;
+  place-items: center;
+  background: #624bd3;
+  color: white;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  font-weight: 700;
+}
+
+.endpoints button:last-child b, .marker.destination {
+  background: #dd4937;
+}
+
+.endpoints span {
+  min-width: 0;
+}
+
+.endpoints small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 400;
+  color: #536988;
+}
+
+.frame {
+  position: relative;
+  margin: 14px 0;
+}
+
+.map {
+  height: clamp(220px, 52dvh, 480px);
+  border-radius: 12px;
+  cursor: crosshair;
+}
+
+.frame > p {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  background: #f4f7fc;
+}
+
+.marker {
+  display: block;
+  text-align: center;
+  line-height: 28px;
+  border: 2px solid white;
+  box-shadow: 0 2px 9px #0d2b5e55;
+  font-size: 15px;
+}
+
+.marker::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 5px);
+  border: 5px solid transparent;
+  border-top-color: white;
+}
+
+.actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 520px) {
+  .dialog { padding: 16px; }
+  .endpoints button { padding: 8px; gap: 6px; }
+  .endpoints small { white-space: normal; overflow-wrap: anywhere; }
+  .actions button { flex: 1; padding-inline: 8px; }
+}
